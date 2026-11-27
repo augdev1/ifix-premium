@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IFIX PREMIUM — Consertos de Celulares e Acessórios</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografia Profissional da Marca (Plus Jakarta Sans + Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    /* =========================================================================
+       CONFIGURAÇÃO DO TAILWIND
+       As cores abaixo apontam para as variáveis CSS em :root (dentro de <style>).
+       Para mudar as cores manualmente, edite apenas o bloco :root logo abaixo.
+       ========================================================================= */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ifixLogoBg:   'var(--cor-header-fundo)',    // Fundo da barra superior
+            ifixBlue:     'var(--cor-primaria)',        // Azul principal da marca
+            ifixBlueDark: 'var(--cor-primaria-escura)', // Azul escuro / hover
+            ifixBlueSoft: 'var(--cor-primaria-suave)',  // Fundo suave para tags e seleções
+            ifixNavy:     'var(--cor-marinho)',         // Azul marinho profundo (textos e blocos escuros)
+            ifixSurface:  'var(--cor-superficie)',      // Fundo geral da página
+            ifixLine:     'var(--cor-linha)',           // Linhas e divisórias
+            ifixWa:       'var(--cor-whatsapp)',        // Verde do botão WhatsApp
+            ifixWaHover:  'var(--cor-whatsapp-hover)'   // Verde WhatsApp ao passar o mouse
+          },
+          fontFamily: {
+            brand:   ['"Cinzel"', 'serif'],
+            display: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            sans:    ['"Inter"', 'sans-serif'],
+            mono:    ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================================
+       1. PALETA DE CORES DA MARCA (EDITE AQUI MANUALMENTE)
+       Altere os códigos HEX abaixo para atualizar as cores em toda a página.
+       ========================================================================= */
+    :root {
+      /* Cores Principais da Marca */
+      --cor-primaria:        #4C8BF5; /* Azul principal (Hero, botões secundários, destaques) */
+      --cor-primaria-escura: #2B67D9; /* Azul escuro (Hover de botões e textos de destaque) */
+      --cor-primaria-suave:  #EAF1FF; /* Azul bem claro (Tags, badges, fundo de seleção) */
+      --cor-marinho:         #4C8BF5; /* Azul marinho profundo (Textos principais, seção escura) */
+      
+      /* Fundos e Superfícies */
+      --cor-header-fundo:    #4C8BF5; /* Fundo da faixa fixa superior (Header) */
+      --cor-superficie:      #F5F8FF; /* Fundo geral da página e campos de formulário */
+      --cor-card-fundo:      #FFFFFF; /* Fundo branco dos cards */
+
+      /* Textos Neutros */
+      --cor-texto-principal: #4C8BF5; /* Cor padrão de títulos e textos fortes */
+      --cor-texto-suave:     #475569; /* Cor de descrições e textos secundários */
+
+      /* Bordas e Divisórias */
+      --cor-linha:           #C6D6F7; /* Divisórias internas e bordas suaves */
+
+      /* Botões de Conversão (WhatsApp) */
+      --cor-whatsapp:        #128C4A; /* Verde padrão do botão WhatsApp */
+      --cor-whatsapp-hover:  #0E703B; /* Verde mais escuro ao passar o mouse */
+
+      /* Sombras */
+      --cor-sombra:          #4C8BF5; /* Base usada nas sombras dos cards */
+    }
+
+    /* =========================================================================
+       2. BASE, TIPOGRAFIA E ACESSIBILIDADE
+       ========================================================================= */
+    /* Base responsiva: 16px no celular, 17px no tablet, 18px no desktop */
+    html {
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 640px) {
+      html {
+        font-size: 17px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      html {
+        font-size: 18px;
+      }
+    }
+
+    body {
+      background-color: var(--cor-superficie);
+      color: var(--cor-texto-principal);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: var(--cor-primaria);
+      color: #FFFFFF;
+    }
+
+    /* Alvos de toque amplos (>= 52px) para evitar cliques errados no celular */
+    button,
+    input,
+    select,
+    a.touch-target {
+      min-height: 52px;
+    }
+
+    /* =========================================================================
+       3. FUNDOS E TEXTURAS
+       ========================================================================= */
+    /* Fundo da primeira seção (Hero) com foto do iPhone (IFIX) + camada de cor */
+    .hero-bg {
+      position: relative;
+      background-color: var(--cor-primaria);
+      background-image:
+        linear-gradient(
+          115deg,
+          color-mix(in srgb, var(--cor-marinho) 52%, transparent) 0%,
+          color-mix(in srgb, var(--cor-primaria) 10%, transparent) 52%,
+          color-mix(in srgb, var(--cor-marinho) 28%, transparent) 100%
+        ),
+        url('hero-iphone-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Melhor contraste no celular onde o texto fica sobre toda a foto */
+    @media (max-width: 767px) {
+      .hero-bg {
+        background-image:
+          linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--cor-marinho) 62%, transparent) 0%,
+            color-mix(in srgb, var(--cor-primaria) 38%, transparent) 50%,
+            color-mix(in srgb, var(--cor-marinho) 60%, transparent) 100%
+          ),
+          url('hero-iphone-bg.jpg');
+        background-position: center 25%;
+      }
+    }
+
+    /* Grade técnica sutil inspirada em bancada de precisão */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.10) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.10) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* =========================================================================
+       4. CARDS, ELEVAÇÃO E BORDAS DINÂMICAS
+       Usam color-mix() para respeitar automaticamente as cores de :root.
+       ========================================================================= */
+    .modern-card {
+      box-shadow:
+        0 20px 40px -15px color-mix(in srgb, var(--cor-sombra) 18%, transparent),
+        0 4px 12px -2px color-mix(in srgb, var(--cor-sombra) 8%, transparent);
+    }
+
+    .modern-card-sm {
+      box-shadow:
+        0 8px 20px -6px color-mix(in srgb, var(--cor-sombra) 10%, transparent),
+        0 2px 6px -1px color-mix(in srgb, var(--cor-sombra) 5%, transparent);
+    }
+
+    /* Bordas sutis baseadas nas cores principais */
+    .borda-marinho-sutil {
+      border-color: color-mix(in srgb, var(--cor-marinho) 15%, transparent);
+    }
+
+    .borda-primaria-sutil {
+      border-color: color-mix(in srgb, var(--cor-primaria) 30%, transparent);
+    }
+
+    /* Cards do catálogo de serviços (renderizados via JS) */
+    .service-card {
+      background-color: var(--cor-card-fundo);
+      border-color: color-mix(in srgb, var(--cor-marinho) 15%, transparent);
+    }
+
+    .service-card:hover {
+      background-color: color-mix(in srgb, var(--cor-primaria-suave) 60%, transparent);
+      border-color: var(--cor-primaria);
+    }
+
+    /* =========================================================================
+       5. BOTÕES, FORMULÁRIOS E ESTADOS INTERATIVOS
+       ========================================================================= */
+    .btn-modern {
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-modern:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-modern:active {
+      transform: translateY(0px) scale(0.99);
+    }
+
+    /* Botões de seleção de marca (Passo 1) */
+    .brand-btn {
+      border-color: color-mix(in srgb, var(--cor-marinho) 25%, transparent);
+      background-color: var(--cor-superficie);
+      color: var(--cor-marinho);
+    }
+
+    .brand-btn:hover {
+      background-color: var(--cor-primaria-suave);
+    }
+
+    /* Estado ativo dos botões de marca */
+    .brand-active {
+      background-color: var(--cor-marinho) !important;
+      color: #FFFFFF !important;
+      border-color: var(--cor-marinho) !important;
+      box-shadow: 0 6px 14px -4px color-mix(in srgb, var(--cor-sombra) 35%, transparent);
+    }
+
+    /* Campos de formulário (Select e Input) */
+    .campo-formulario {
+      border-color: color-mix(in srgb, var(--cor-marinho) 25%, transparent);
+      color: var(--cor-marinho);
+    }
+
+    .campo-formulario:focus {
+      outline: none;
+      border-color: var(--cor-primaria);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-primaria) 30%, transparent);
+    }
+
+    /* =========================================================================
+       6. CARROSSEL / FAIXA CONTÍNUA ENTRE SEÇÕES (COMPACTO E MODERNO)
+       ========================================================================= */
+    .marquee-strip {
+      background-color: color-mix(in srgb, var(--cor-marinho) 94%, #000000);
+      border-top: 1px solid color-mix(in srgb, #FFFFFF 12%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, #FFFFFF 12%, transparent);
+      overflow: hidden;
+      user-select: none;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 28s linear infinite;
+    }
+
+    .marquee-strip:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee-scroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* =========================================================================
+       7. ANIMAÇÕES SUAVES (SCROLL REVEAL) & ACORDEÃO FAQ
+       ========================================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    details[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-chevron {
+      transition: transform 0.2s ease;
+    }
+
+    /* =========================================================================
+       8. HEADER / BARRA SUPERIOR COM BORDA RELUZENTE SUTIL
+       ========================================================================= */
+    .site-header {
+      background-color: color-mix(in srgb, var(--cor-header-fundo) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 6px 24px -8px color-mix(in srgb, var(--cor-sombra) 35%, transparent);
+    }
+
+    /* Linha inferior com brilho suave e perceptível */
+    .site-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 4%,
+        rgba(255, 255, 255, 0.30) 28%,
+        rgba(191, 219, 254, 0.78) 50%,
+        rgba(255, 255, 255, 0.30) 72%,
+        transparent 96%
+      );
+      box-shadow: 0 0 10px rgba(147, 197, 253, 0.45);
+      pointer-events: none;
+    }
+
+    /* Pílula de status "Bancada Aberta" com borda sutilmente iluminada */
+    .status-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 0 14px -2px rgba(147, 197, 253, 0.22);
+    }
+
+    .header-btn-glow {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 2px 10px -2px rgba(15, 23, 66, 0.22);
+    }
+  </style>
+</head>
+<body class="pb-24 md:pb-0">
+
+  <!-- =========================================================================
+       FAIXA SUPERIOR (HEADER): STATUS DA BANCADA, MAPA E TELEFONE DIRETO
+       ========================================================================= -->
+  <header class="site-header sticky top-0 z-40 text-white">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-3">
+      <div class="status-pill inline-flex items-center justify-center sm:justify-start gap-2 px-3 sm:px-3.5 py-1.5 rounded-full">
+        <span class="relative flex h-2.5 w-2.5 shrink-0">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-300"></span>
+        </span>
+        <span class="font-mono text-[11px] sm:text-[13px] font-semibold tracking-wider uppercase text-white">
+          BANCADA ABERTA • ORÇAMENTO NA HORA
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 w-full sm:w-auto shrink-0">
+        <a id="header-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="header-btn-glow flex-1 sm:flex-none justify-center font-mono text-xs sm:text-sm font-bold bg-ifixBlue hover:bg-ifixBlueDark text-white px-3 sm:px-3.5 py-2 rounded-full border border-white/30 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Ver no Mapa</span>
+        </a>
+        <a id="header-wa-link" href="#orcamento" class="header-btn-glow flex-1 sm:flex-none justify-center font-mono text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 text-white px-3 sm:px-4 py-2 rounded-full border border-white/30 transition flex items-center">
+          (92) 98466-2251
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       HERO PRINCIPAL COM FOTO DE IPHONE (IFIX) AO FUNDO + CORES DA MARCA
+       ========================================================================= -->
+  <section class="hero-bg border-b borda-marinho-sutil text-white">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-10 sm:pt-8 sm:pb-12 md:py-16 grid md:grid-cols-12 gap-6 md:gap-8 items-center">
+      
+      <!-- COLUNA ESQUERDA: IDENTIDADE DA LOGO + PROPOSTA + MARCAS -->
+      <div class="md:col-span-6 lg:col-span-5 space-y-4 sm:space-y-5">
+        
+        <!-- Emblema Fiel à Logo IFIX PREMIUM -->
+        <div class="inline-flex items-center gap-3.5 sm:gap-4 bg-[#4C8BF5] backdrop-blur-sm px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl border border-white/25 modern-card-sm">
+          <!-- Ícone Isométrico em Camadas da Logo -->
+          <svg class="w-10 h-10 sm:w-12 sm:h-12 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Placa Base -->
+            <polygon points="32,36 56,47 32,58 8,47" fill="#1E3A8A" stroke="#090D26" stroke-width="2.5"/>
+            <polygon points="22,45 34,50 28,53 16,48" fill="#60A5FA"/>
+            <polygon points="38,44 48,48 43,51 33,47" fill="#93C5FD"/>
+            <!-- Aro Intermediário -->
+            <polygon points="32,24 56,35 32,46 8,35" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+            <!-- Vidro / Display Frontal -->
+            <polygon points="32,8 56,19 32,30 8,19" fill="#4C8BF5" stroke="#090D26" stroke-width="2.5"/>
+            <polygon points="29,11 35,13.5 23,25.5 17,23" fill="#BFDBFE" opacity="0.85"/>
+            <polygon points="38,15 41,16.5 29,28.5 26,27" fill="#BFDBFE" opacity="0.85"/>
+          </svg>
+
+          <div>
+            <h1 class="font-brand text-2xl sm:text-3xl font-extrabold tracking-[0.22em] text-white leading-none">
+              IFIX
+            </h1>
+            <p class="font-display text-xs sm:text-sm font-bold tracking-[0.34em] text-blue-200 mt-1">
+              PREMIUM
+            </p>
+            <p class="font-sans text-[11px] font-bold tracking-wider uppercase text-white/95 mt-0.5">
+              Consertos de Celulares e Acessórios
+            </p>
+          </div>
+        </div>
+
+        <h2 class="font-display text-2xl sm:text-4xl lg:text-[44px] font-bold leading-[1.14] tracking-tight text-white">
+          Seu celular quebrou, molhou ou descarrega rápido?
+        </h2>
+
+        <p class="text-base sm:text-xl text-white/95 max-w-xl font-normal">
+          Escolha a marca e o serviço em <strong>3 toques</strong> e envie seu orçamento direto para o nosso WhatsApp — sem espera e com a mensagem já pronta.
+        </p>
+
+        <!-- Marcas Atendidas (do Flyer) -->
+        <div class="pt-1">
+          <p class="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-blue-100 font-bold mb-2">
+            Especialistas nas principais marcas:
+          </p>
+          <div class="flex flex-wrap gap-1.5 sm:gap-2">
+            <span class="bg-white/95 text-ifixNavy font-display font-bold text-xs sm:text-sm px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-white shadow-sm">SAMSUNG</span>
+            <span class="bg-white/95 text-ifixNavy font-display font-bold text-xs sm:text-sm px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-white shadow-sm">MOTOROLA</span>
+            <span class="bg-white/95 text-ifixNavy font-display font-bold text-xs sm:text-sm px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-white shadow-sm">APPLE / iPHONE</span>
+            <span class="bg-white/95 text-ifixNavy font-display font-bold text-xs sm:text-sm px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-white shadow-sm">LG</span>
+            <span class="bg-ifixNavy text-white font-display font-bold text-xs sm:text-sm px-3 sm:px-4 py-1 sm:py-1.5 rounded-full border border-white/30 shadow-sm">OUTRAS MARCAS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUNA DIREITA: SIMULADOR DE ORÇAMENTO EM 3 TOQUES -->
+      <div id="orcamento" class="md:col-span-6 lg:col-span-4 lg:col-start-9 bg-white text-ifixNavy rounded-2xl sm:rounded-3xl border borda-marinho-sutil p-5 sm:p-7 modern-card">
+        <div class="flex items-center justify-between border-b border-ifixLine pb-3.5 mb-4">
+          <span class="font-display font-bold text-lg sm:text-xl text-ifixNavy">
+            Orçamento Rápido
+          </span>
+          <span class="font-mono text-xs font-bold bg-ifixBlueSoft text-ifixBlueDark px-3 py-1 rounded-full border borda-primaria-sutil">
+            GRÁTIS
+          </span>
+        </div>
+
+        <!-- PASSO 1: MARCA -->
+        <div class="mb-4">
+          <label class="block font-bold text-base mb-2 text-ifixNavy">
+            1. Qual a marca do celular?
+          </label>
+          <div id="brand-options" class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-brand="Samsung" class="brand-btn brand-active rounded-xl border font-bold text-base px-3 py-2.5 text-center transition cursor-pointer">
+              Samsung
+            </button>
+            <button type="button" data-brand="Motorola" class="brand-btn rounded-xl border font-bold text-base px-3 py-2.5 text-center transition cursor-pointer">
+              Motorola
+            </button>
+            <button type="button" data-brand="Apple (iPhone)" class="brand-btn rounded-xl border font-bold text-base px-3 py-2.5 text-center transition cursor-pointer">
+              Apple / iPhone
+            </button>
+            <button type="button" data-brand="LG / Outra marca" class="brand-btn rounded-xl border font-bold text-base px-3 py-2.5 text-center transition cursor-pointer">
+              LG / Outra
+            </button>
+          </div>
+        </div>
+
+        <!-- PASSO 2: SERVIÇO -->
+        <div class="mb-4">
+          <label for="service-select" class="block font-bold text-base mb-2 text-ifixNavy">
+            2. O que você precisa resolver?
+          </label>
+          <select id="service-select" class="campo-formulario w-full rounded-xl border bg-ifixSurface font-bold text-base px-4 py-3 transition">
+            <option value="Troca de Tela">Troca de Tela (quebrada / listras)</option>
+            <option value="Baterias">Troca de Bateria</option>
+            <option value="Conserto de Placa">Conserto de Placa</option>
+            <option value="Desoxidação">Desoxidação (molhou / caiu na água)</option>
+            <option value="Botões">Botões com defeito</option>
+            <option value="Microfones">Microfones (áudio / ligação)</option>
+            <option value="Formatação">Formatação / Sistema travando</option>
+            <option value="Películas">Películas de Proteção</option>
+            <option value="Capas">Capas Protetoras</option>
+            <option value="Carregadores">Carregadores e Cabos</option>
+            <option value="Chips">Chips de Operadora</option>
+            <option value="Acessórios">Acessórios em Geral</option>
+          </select>
+        </div>
+
+        <!-- PASSO 3: MODELO (OPCIONAL) -->
+        <div class="mb-5">
+          <label for="device-model" class="block font-bold text-base mb-2 text-ifixNavy">
+            3. Modelo do aparelho <span class="font-normal text-slate-600">(se souber)</span>
+          </label>
+          <input
+            id="device-model"
+            type="text"
+            placeholder="Ex: Galaxy A54, Moto G84, iPhone 11..."
+            class="campo-formulario w-full rounded-xl border bg-white text-base px-4 py-3 placeholder:text-slate-400 transition"
+          />
+        </div>
+
+        <!-- BOTÃO DE ENVIO PRO WHATSAPP -->
+        <button
+          id="send-wa-btn"
+          type="button"
+          class="btn-modern w-full rounded-xl bg-ifixWa hover:bg-ifixWaHover text-white font-display font-bold text-lg py-4 px-5 shadow-lg shadow-emerald-900/20 flex items-center justify-center gap-2.5 cursor-pointer"
+        >
+          <svg class="w-6 h-6 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.457 3.477 1.328 4.992L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.914 9.914 0 0 0 19.082 4.92 9.91 9.91 0 0 0 12.031 2zm5.805 14.242c-.246.691-1.43 1.32-1.977 1.402-.508.078-1.148.11-1.855-.117-.43-.137-.98-.32-1.688-.625-2.972-1.281-4.914-4.273-5.062-4.473-.149-.199-1.211-1.609-1.211-3.07 0-1.461.766-2.18 1.039-2.477.273-.297.598-.371.797-.371.199 0 .398.004.574.012.184.008.43-.07.672.512.246.598.84 2.051.914 2.199.074.149.125.324.023.523-.098.199-.148.324-.297.496-.148.172-.312.387-.445.52-.149.148-.305.308-.133.605.176.297.777 1.281 1.668 2.074 1.148 1.023 2.113 1.34 2.41 1.488.297.149.473.125.648-.074.176-.199.746-.871.945-1.172.199-.297.398-.246.672-.148.273.098 1.742.82 2039.969.297.148.496.223.57.348.074.125.074.722-.172 1.414z"/>
+          </svg>
+          <span>Fazer Orçamento</span>
+        </button>
+
+        <p class="text-sm text-center text-slate-600 mt-3">
+          Abre direto no WhatsApp da <strong>IFIX PREMIUM</strong> com sua mensagem pronta.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       CARROSSEL CONTÍNUO NA DIVISA: ACESSÓRIOS • CAPA PARA CELULAR • SERVIÇOS
+       ========================================================================= -->
+  <div class="marquee-strip py-2 text-white" aria-label="Destaques da loja: Acessórios, Capa para Celular e Serviços">
+    <div class="marquee-track flex items-center">
+      <!-- Bloco 1 -->
+      <div class="flex items-center gap-6 px-3 font-display text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap text-white/90">
+        <span>Acessórios</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+        <span>Capa para Celular</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+        <span>Serviços</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+        <span>Películas</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+        <span>Carregadores</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+        <span>Troca de Tela</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+        <span>Baterias</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+      </div>
+      <!-- Bloco 2 (duplicado para loop contínuo sem corte) -->
+      <div class="flex items-center gap-6 px-3 font-display text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap text-white/90" aria-hidden="true">
+        <span>Acessórios</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+        <span>Capa para Celular</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+        <span>Serviços</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+        <span>Películas</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+        <span>Carregadores</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+        <span>Troca de Tela</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+        <span>Baterias</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FAIXA DE GARANTIAS RÁPIDAS
+       ========================================================================= -->
+  <section class="bg-white border-b border-ifixLine">
+    <div class="max-w-5xl mx-auto px-4 py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="reveal flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-ifixBlueSoft text-ifixBlueDark flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="font-display font-bold text-sm text-ifixNavy leading-tight">Garantia no Serviço</p>
+          <p class="text-xs text-slate-600">Segurança após o reparo</p>
+        </div>
+      </div>
+
+      <div class="reveal flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-ifixBlueSoft text-ifixBlueDark flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </div>
+        <div>
+          <p class="font-display font-bold text-sm text-ifixNavy leading-tight">Peças de Qualidade</p>
+          <p class="text-xs text-slate-600">Testadas na bancada</p>
+        </div>
+      </div>
+
+      <div class="reveal flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-ifixBlueSoft text-ifixBlueDark flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <div>
+          <p class="font-display font-bold text-sm text-ifixNavy leading-tight">Atendimento na Hora</p>
+          <p class="text-xs text-slate-600">Agilidade no diagnóstico</p>
+        </div>
+      </div>
+
+      <div class="reveal flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-ifixBlueSoft text-ifixBlueDark flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="font-display font-bold text-sm text-ifixNavy leading-tight">Orçamento Grátis</p>
+          <p class="text-xs text-slate-600">Sem compromisso</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       CATÁLOGO COMPLETO DE 12 SERVIÇOS E ACESSÓRIOS (BASEADO NO FLYER)
+       ========================================================================= -->
+  <section class="max-w-5xl mx-auto px-4 py-12">
+    <div class="mb-8">
+      <span class="font-mono text-xs font-bold uppercase tracking-widest bg-ifixBlueSoft text-ifixBlueDark px-3.5 py-1.5 rounded-full border borda-primaria-sutil">
+        CATÁLOGO DE SERVIÇOS & LOJA
+      </span>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-ifixNavy mt-3">
+        Tudo o que resolvemos na nossa bancada
+      </h2>
+      <p class="text-lg text-slate-700 mt-1">
+        Toque em qualquer serviço ou acessório abaixo para selecionar e mandar direto no WhatsApp.
+      </p>
+    </div>
+
+    <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Renderizado automaticamente via JavaScript com os 12 itens do flyer -->
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3 PILARES DE CONFIANÇA DA BANCADA
+       ========================================================================= -->
+  <section class="bg-ifixNavy text-white border-y border-white/10 py-14">
+    <div class="max-w-5xl mx-auto px-4">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-8">
+        Atendimento direto com quem entende do seu aparelho
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal bg-white/5 rounded-2xl border border-white/15 p-6">
+          <div class="w-11 h-11 rounded-xl bg-white/10 text-white flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <div class="font-mono text-white/80 font-bold text-xs tracking-wider uppercase mb-1.5">01 / Diagnóstico Claro</div>
+          <h3 class="font-display text-xl font-bold mb-2">Sem surpresa na hora de pagar</h3>
+          <p class="text-blue-100 text-base">
+            Avaliamos o defeito e informamos o valor exato da peça e do serviço antes de mexer no aparelho.
+          </p>
+        </div>
+
+        <div class="reveal bg-white/5 rounded-2xl border border-white/15 p-6">
+          <div class="w-11 h-11 rounded-xl bg-white/10 text-white flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <rect x="9" y="9" width="6" height="6"></rect>
+              <path d="M15 2v2M9 2v2M15 20v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2"></path>
+            </svg>
+          </div>
+          <div class="font-mono text-white/80 font-bold text-xs tracking-wider uppercase mb-1.5">02 / Bancada Especializada</div>
+          <h3 class="font-display text-xl font-bold mb-2">Do vidro quebrado ao reparo de placa</h3>
+          <p class="text-blue-100 text-base">
+            Equipamentos próprios para troca de tela, bateria, desoxidação e recuperação de placas.
+          </p>
+        </div>
+
+        <div class="reveal bg-white/5 rounded-2xl border border-white/15 p-6">
+          <div class="w-11 h-11 rounded-xl bg-white/10 text-white flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </div>
+          <div class="font-mono text-white/80 font-bold text-xs tracking-wider uppercase mb-1.5">03 / Proteção Completa</div>
+          <h3 class="font-display text-xl font-bold mb-2">Sai pronto e protegido da loja</h3>
+          <p class="text-blue-100 text-base">
+            Películas, capas, carregadores e chips disponíveis na hora para você não sair desprotegido.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       AVALIAÇÕES DE CLIENTES NO GOOGLE (5 ESTRELAS)
+       ========================================================================= -->
+  <section class="max-w-5xl mx-auto px-4 pt-12 pb-4">
+    <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-widest bg-ifixBlueSoft text-ifixBlueDark px-3.5 py-1.5 rounded-full border borda-primaria-sutil">
+          AVALIAÇÕES NO GOOGLE
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ifixNavy mt-3">
+          Quem já consertou recomenda
+        </h2>
+      </div>
+      <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border borda-marinho-sutil modern-card-sm self-start sm:self-auto">
+        <span class="flex text-amber-400" aria-label="5 de 5 estrelas">
+          ★★★★★
+        </span>
+        <span class="font-display font-bold text-sm text-ifixNavy">5.0 no Google</span>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="reveal bg-white rounded-2xl border borda-marinho-sutil p-5 modern-card-sm flex flex-col justify-between">
+        <div>
+          <div class="text-amber-400 text-base mb-2" aria-label="5 estrelas">★★★★★</div>
+          <p class="text-base text-slate-700">
+            "Troquei a tela do meu iPhone no mesmo dia. Atendimento transparente, preço justo e já saí com película aplicada."
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-ifixLine flex items-center justify-between text-xs text-slate-500">
+          <span class="font-bold text-ifixNavy">Carlos Eduardo M.</span>
+          <span>Google Maps</span>
+        </div>
+      </div>
+
+      <div class="reveal bg-white rounded-2xl border borda-marinho-sutil p-5 modern-card-sm flex flex-col justify-between">
+        <div>
+          <div class="text-amber-400 text-base mb-2" aria-label="5 estrelas">★★★★★</div>
+          <p class="text-base text-slate-700">
+            "Meu Samsung molhou e não ligava mais. Fizeram a desoxidação na bancada e salvaram todas as minhas fotos."
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-ifixLine flex items-center justify-between text-xs text-slate-500">
+          <span class="font-bold text-ifixNavy">Fernanda Lima</span>
+          <span>Google Maps</span>
+        </div>
+      </div>
+
+      <div class="reveal bg-white rounded-2xl border borda-marinho-sutil p-5 modern-card-sm flex flex-col justify-between">
+        <div>
+          <div class="text-amber-400 text-base mb-2" aria-label="5 estrelas">★★★★★</div>
+          <p class="text-base text-slate-700">
+            "Atendimento muito educado e rápido. Trocaram a bateria do Motorola e ainda comprei uma capa reforçada."
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-ifixLine flex items-center justify-between text-xs text-slate-500">
+          <span class="font-bold text-ifixNavy">Roberto Alves</span>
+          <span>Google Maps</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       LOCALIZAÇÃO, GOOGLE MAPS EMBUTIDO & WHATSAPP DIRETO
+       ========================================================================= -->
+  <section class="max-w-5xl mx-auto px-4 py-10">
+    <div class="reveal bg-white rounded-3xl border borda-marinho-sutil p-6 sm:p-8 modern-card-sm grid md:grid-cols-12 gap-6 items-stretch">
+      <div class="md:col-span-6 flex flex-col justify-between space-y-5">
+        <div class="space-y-3">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-ifixBlueDark">
+            ATENDIMENTO PRESENCIAL & WHATSAPP
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ifixNavy">
+            IFIX PREMIUM — Consertos de Celulares e Acessórios
+          </h2>
+          <p id="store-address" class="text-lg text-slate-700">
+            Manaus - AM • Atendimento rápido para Samsung, Motorola, Apple (iPhone), LG e outras marcas.
+          </p>
+          <p class="font-mono text-base font-bold text-ifixNavy">
+            WhatsApp Oficial: <span id="display-phone">(92) 98466-2251</span>
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3">
+          <a id="direct-wa-footer" href="#" target="_blank" rel="noopener noreferrer" class="touch-target btn-modern rounded-xl bg-ifixWa hover:bg-ifixWaHover text-white font-display font-bold text-lg py-3.5 px-5 shadow-md shadow-emerald-900/15 text-center flex items-center justify-center">
+            Chamar no WhatsApp Agora
+          </a>
+          <a id="google-maps-btn" href="#" target="_blank" rel="noopener noreferrer" class="touch-target btn-modern rounded-xl bg-ifixBlue hover:bg-ifixBlueDark text-white font-display font-bold text-base py-3.5 px-5 shadow-md shadow-blue-900/15 text-center flex items-center justify-center">
+            Abrir Rota no Google Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-6 rounded-2xl overflow-hidden border borda-marinho-sutil h-56 sm:h-64 md:h-full min-h-[240px] bg-ifixSurface">
+        <iframe
+          id="google-maps-embed"
+          title="Localização IFIX PREMIUM no Google Maps"
+          src="https://maps.google.com/maps?q=IFIX+PREMIUM+Manaus+AM&t=&z=14&ie=UTF8&iwloc=&output=embed"
+          class="w-full h-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PERGUNTAS FREQUENTES (FAQ)
+       ========================================================================= -->
+  <section class="max-w-5xl mx-auto px-4 pb-14">
+    <div class="reveal mb-6">
+      <span class="font-mono text-xs font-bold uppercase tracking-widest bg-ifixBlueSoft text-ifixBlueDark px-3.5 py-1.5 rounded-full border borda-primaria-sutil">
+        DÚVIDAS FREQUENTES
+      </span>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-ifixNavy mt-3">
+        Respostas rápidas antes de falar conosco
+      </h2>
+    </div>
+
+    <div class="reveal space-y-3">
+      <details class="group bg-white rounded-2xl border borda-marinho-sutil p-5 modern-card-sm">
+        <summary class="flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-ifixNavy cursor-pointer list-none">
+          <span>Quanto tempo demora a troca de tela ou bateria?</span>
+          <svg class="faq-chevron w-5 h-5 text-ifixBlueDark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <p class="text-base text-slate-700 mt-3 pt-3 border-t border-ifixLine">
+          Na maioria dos modelos Samsung, Motorola e iPhone, a troca de tela ou bateria é feita na hora, em média entre 40 minutos e 2 horas, dependendo da disponibilidade da peça.
+        </p>
+      </details>
+
+      <details class="group bg-white rounded-2xl border borda-marinho-sutil p-5 modern-card-sm">
+        <summary class="flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-ifixNavy cursor-pointer list-none">
+          <span>Os consertos têm garantia?</span>
+          <svg class="faq-chevron w-5 h-5 text-ifixBlueDark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <p class="text-base text-slate-700 mt-3 pt-3 border-t border-ifixLine">
+          Sim! Todos os reparos realizados na nossa bancada contam com garantia sobre a peça substituída e o serviço executado, informada claramente no orçamento.
+        </p>
+      </details>
+
+      <details class="group bg-white rounded-2xl border borda-marinho-sutil p-5 modern-card-sm">
+        <summary class="flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-ifixNavy cursor-pointer list-none">
+          <span>Trocar a tela ou bateria apaga meus dados e fotos?</span>
+          <svg class="faq-chevron w-5 h-5 text-ifixBlueDark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <p class="text-base text-slate-700 mt-3 pt-3 border-t border-ifixLine">
+          Não. A troca de tela, bateria, botões ou microfone não apaga seus arquivos, fotos ou aplicativos. Apenas serviços de formatação/restauração de sistema zeram o aparelho.
+        </p>
+      </details>
+
+      <details class="group bg-white rounded-2xl border borda-marinho-sutil p-5 modern-card-sm">
+        <summary class="flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-ifixNavy cursor-pointer list-none">
+          <span>O orçamento pelo WhatsApp tem algum custo?</span>
+          <svg class="faq-chevron w-5 h-5 text-ifixBlueDark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <p class="text-base text-slate-700 mt-3 pt-3 border-t border-ifixLine">
+          Não! O orçamento é 100% gratuito e sem compromisso. Você sabe o valor e o prazo antes de autorizar qualquer serviço.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       RODAPÉ
+       ========================================================================= -->
+  <footer class="border-t border-white/20 bg-[#4C8BF5] py-6 text-center text-sm text-white/90 px-4">
+    <p class="font-bold text-white">IFIX PREMIUM — Consertos de Celulares e Acessórios</p>
+    <p class="mt-1">Samsung • Motorola • Apple • LG</p>
+  </footer>
+
+  <!-- =========================================================================
+       BOTÃO FLUTUANTE DISCRETO DO WHATSAPP NO DESKTOP
+       ========================================================================= -->
+  <a
+    id="floating-wa-desktop"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar no WhatsApp da IFIX PREMIUM"
+    class="hidden md:flex btn-modern fixed bottom-6 right-6 z-40 items-center gap-2.5 rounded-full bg-ifixWa hover:bg-ifixWaHover text-white font-display font-bold text-sm px-5 py-3 shadow-xl shadow-emerald-950/25 border border-white/20"
+  >
+    <svg class="w-5 h-5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.457 3.477 1.328 4.992L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.914 9.914 0 0 0 19.082 4.92 9.91 9.91 0 0 0 12.031 2zm5.805 14.242c-.246.691-1.43 1.32-1.977 1.402-.508.078-1.148.11-1.855-.117-.43-.137-.98-.32-1.688-.625-2.972-1.281-4.914-4.273-5.062-4.473-.149-.199-1.211-1.609-1.211-3.07 0-1.461.766-2.18 1.039-2.477.273-.297.598-.371.797-.371.199 0 .398.004.574.012.184.008.43-.07.672.512.246.598.84 2.051.914 2.199.074.149.125.324.023.523-.098.199-.148.324-.297.496-.148.172-.312.387-.445.52-.149.148-.305.308-.133.605.176.297.777 1.281 1.668 2.074 1.148 1.023 2.113 1.34 2.41 1.488.297.149.473.125.648-.074.176-.199.746-.871.945-1.172.199-.297.398-.246.672-.148.273.098 1.742.82 2039.969.297.148.496.223.57.348.074.125.074.722-.172 1.414z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- =========================================================================
+       BARRA FIXA INFERIOR NO CELULAR (CONVERSÃO RÁPIDA COM O POLEGAR)
+       ========================================================================= -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-ifixLine p-3 shadow-lg">
+    <a href="#orcamento" class="touch-target w-full rounded-xl bg-ifixBlue text-white font-display font-bold text-base py-3 px-4 shadow-md flex items-center justify-center gap-2">
+      <span>Fazer Orçamento no WhatsApp</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <!-- =========================================================================
+       LÓGICA INTERATIVA & CONFIGURAÇÃO DA LOJA
+       ========================================================================= -->
+  <script>
+    const BUSINESS_CONFIG = {
+      name: "IFIX PREMIUM",
+      subtitle: "Consertos de Celulares e Acessórios",
+      whatsappNumber: "5592984662251", // (92) 98466-2251
+      displayPhone: "(92) 98466-2251",
+      addressText: "Manaus - AM • Atendimento rápido para Samsung, Motorola, Apple (iPhone), LG e outras marcas.",
+      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=IFIX+PREMIUM+Consertos+de+Celulares+Manaus",
+      /* =======================================================================
+         MENSAGENS PRÉ-DEFINIDAS POR SERVIÇO (EDITE AQUI)
+         Use {marca}, {modelo} e {servico} onde quiser inserir os dados do cliente.
+         ======================================================================= */
+      services: [
+        {
+          name: "Troca de Tela",
+          tag: "Reparo",
+          desc: "Tela trincada, sem imagem, toque falhando ou com listras.",
+          waMessage: "Olá, *IFIX PREMIUM*! Preciso de *Troca de Tela* para meu *{marca}* ({modelo}). Qual o valor e o prazo?"
+        },
+        {
+          name: "Baterias",
+          tag: "Reparo",
+          desc: "Troca de bateria viciada, estufada ou descarregando rápido.",
+          waMessage: "Olá, *IFIX PREMIUM*! Gostaria de trocar a *Bateria* do meu *{marca}* ({modelo}). Tem disponível e qual o valor?"
+        },
+        {
+          name: "Conserto de Placa",
+          tag: "Avançado",
+          desc: "Aparelho que não liga, não carrega ou sofreu curto.",
+          waMessage: "Olá, *IFIX PREMIUM*! Preciso de *Conserto de Placa* no meu *{marca}* ({modelo}). Como funciona a avaliação?"
+        },
+        {
+          name: "Desoxidação",
+          tag: "Urgente",
+          desc: "Limpeza técnica completa para celular que caiu na água.",
+          waMessage: "Olá, *IFIX PREMIUM*! Meu *{marca}* ({modelo}) molhou e preciso de *Desoxidação* urgente. Posso levar hoje?"
+        },
+        {
+          name: "Botões",
+          tag: "Reparo",
+          desc: "Reparo ou substituição de botão power e volume.",
+          waMessage: "Olá, *IFIX PREMIUM*! Os *Botões* do meu *{marca}* ({modelo}) estão com defeito. Qual o valor do reparo?"
+        },
+        {
+          name: "Microfones",
+          tag: "Reparo",
+          desc: "Correção de áudio baixo ou mudo em ligações e áudios.",
+          waMessage: "Olá, *IFIX PREMIUM*! O *Microfone* do meu *{marca}* ({modelo}) está com problema no áudio. Qual o valor para arrumar?"
+        },
+        {
+          name: "Formatação",
+          tag: "Sistema",
+          desc: "Limpeza de sistema, remoção de travamentos e restauração.",
+          waMessage: "Olá, *IFIX PREMIUM*! Preciso fazer *Formatação* no meu *{marca}* ({modelo}). Qual o valor e o tempo?"
+        },
+        {
+          name: "Películas",
+          tag: "Acessório",
+          desc: "Aplicação de películas de proteção na hora.",
+          waMessage: "Olá, *IFIX PREMIUM*! Quero colocar uma *Película* no meu *{marca}* ({modelo}). Quais opções vocês têm?"
+        },
+        {
+          name: "Capas",
+          tag: "Acessório",
+          desc: "Capas protetoras para diversos modelos Samsung, iPhone e Motorola.",
+          waMessage: "Olá, *IFIX PREMIUM*! Estou procurando *Capas* para *{marca}* ({modelo}). Vocês têm modelos disponíveis?"
+        },
+        {
+          name: "Carregadores",
+          tag: "Acessório",
+          desc: "Cabos e fontes de carregamento rápido e seguro.",
+          waMessage: "Olá, *IFIX PREMIUM*! Preciso de *Carregadores / Cabos* compatíveis com *{marca}* ({modelo}). Quais têm na loja?"
+        },
+        {
+          name: "Chips",
+          tag: "Acessório",
+          desc: "Chips de operadoras disponíveis na loja.",
+          waMessage: "Olá, *IFIX PREMIUM*! Gostaria de saber quais *Chips* de operadora vocês têm disponíveis hoje."
+        },
+        {
+          name: "Acessórios",
+          tag: "Loja",
+          desc: "Fones, suportes e itens essenciais para o seu dia a dia.",
+          waMessage: "Olá, *IFIX PREMIUM*! Gostaria de saber sobre *Acessórios* para *{marca}* ({modelo})."
+        }
+      ]
+    };
+
+    // Estado inicial da seleção
+    let selectedBrand = "Samsung";
+
+    // Preenchimento dos contatos e links oficiais
+    document.getElementById("display-phone").textContent = BUSINESS_CONFIG.displayPhone;
+    document.getElementById("store-address").textContent = BUSINESS_CONFIG.addressText;
+    document.getElementById("header-maps-link").href = BUSINESS_CONFIG.googleMapsUrl;
+    document.getElementById("google-maps-btn").href = BUSINESS_CONFIG.googleMapsUrl;
+
+    const defaultMsg = encodeURIComponent(`Olá! Vim pela página da ${BUSINESS_CONFIG.name} e gostaria de fazer um orçamento.`);
+    const directWaUrl = `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${defaultMsg}`;
+    document.getElementById("direct-wa-footer").href = directWaUrl;
+    document.getElementById("floating-wa-desktop").href = directWaUrl;
+
+    // Ícones minimalistas para cada item do catálogo
+    const SERVICE_ICONS = {
+      "Troca de Tela": `<rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><path d="M9 7l5 5-3 3 4 3"></path>`,
+      "Baterias": `<rect x="2" y="7" width="16" height="10" rx="2" ry="2"></rect><line x1="22" y1="11" x2="22" y2="13"></line><path d="M11 10l-2 2h3l-2 2"></path>`,
+      "Conserto de Placa": `<rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M15 2v2M9 2v2M15 20v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2"></path>`,
+      "Desoxidação": `<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>`,
+      "Botões": `<circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle>`,
+      "Microfones": `<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line>`,
+      "Formatação": `<polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>`,
+      "Películas": `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>`,
+      "Capas": `<rect x="6" y="2" width="12" height="20" rx="3"></rect><rect x="9" y="5" width="4" height="4" rx="1"></rect>`,
+      "Carregadores": `<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>`,
+      "Chips": `<rect x="4" y="2" width="16" height="20" rx="2"></rect><rect x="8" y="10" width="8" height="7" rx="1"></rect>`,
+      "Acessórios": `<path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>`
+    };
+
+    // Renderização dos 12 cards do catálogo (Flyer)
+    const servicesGrid = document.getElementById("services-grid");
+    const serviceSelect = document.getElementById("service-select");
+
+    BUSINESS_CONFIG.services.forEach((srv) => {
+      const iconPath = SERVICE_ICONS[srv.name] || `<circle cx="12" cy="12" r="9"></circle>`;
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "service-card reveal btn-modern text-left rounded-2xl border p-5 modern-card-sm flex flex-col justify-between transition cursor-pointer";
+      card.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-9 h-9 rounded-xl bg-ifixBlueSoft text-ifixBlueDark flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  ${iconPath}
+                </svg>
+              </span>
+              <span class="font-mono text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-ifixBlueSoft text-ifixBlueDark border borda-primaria-sutil">
+                ${srv.tag}
+              </span>
+            </div>
+            <span class="font-mono text-xs font-bold text-ifixBlueDark">ORÇAR →</span>
+          </div>
+          <h3 class="font-display text-xl font-bold text-ifixNavy">${srv.name}</h3>
+          <p class="text-base text-slate-700 mt-1.5">${srv.desc}</p>
+        </div>
+      `;
+
+      // Ao clicar no card, pré-seleciona o serviço no formulário e rola até o topo
+      card.addEventListener("click", () => {
+        for (let i = 0; i < serviceSelect.options.length; i++) {
+          if (serviceSelect.options[i].value.toLowerCase() === srv.name.toLowerCase()) {
+            serviceSelect.selectedIndex = i;
+            break;
+          }
+        }
+        document.getElementById("orcamento").scrollIntoView({ behavior: "smooth" });
+        setTimeout(() => {
+          document.getElementById("device-model").focus();
+        }, 350);
+      });
+
+      servicesGrid.appendChild(card);
+    });
+
+    // Alternância dos botões de marca (Passo 1)
+    const brandButtons = document.querySelectorAll(".brand-btn");
+    brandButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        brandButtons.forEach((b) => b.classList.remove("brand-active"));
+        btn.classList.add("brand-active");
+        selectedBrand = btn.getAttribute("data-brand");
+      });
+    });
+
+    // Montagem da mensagem pré-definida de acordo com o serviço e abertura do WhatsApp
+    document.getElementById("send-wa-btn").addEventListener("click", () => {
+      const selectedService = serviceSelect.value;
+      const deviceModel = document.getElementById("device-model").value.trim() || "Modelo não informado";
+      const serviceObj = BUSINESS_CONFIG.services.find(
+        (s) => s.name.toLowerCase() === selectedService.toLowerCase()
+      );
+
+      let rawMessage;
+      if (serviceObj && serviceObj.waMessage) {
+        rawMessage = serviceObj.waMessage
+          .replace(/\{marca\}/g, selectedBrand)
+          .replace(/\{modelo\}/g, deviceModel)
+          .replace(/\{servico\}/g, selectedService);
+      } else {
+        rawMessage = [
+          `Olá, *${BUSINESS_CONFIG.name}*! Vim pelo site e quero fazer um orçamento:`,
+          `*Marca:* ${selectedBrand}`,
+          `*Serviço:* ${selectedService}`,
+          `*Modelo:* ${deviceModel}`
+        ].join("\n");
+      }
+
+      const message = encodeURIComponent(rawMessage);
+      const waUrl = `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${message}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+
+    // Animação suave ao rolar a página (Scroll Reveal)
+    const revealElements = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      );
+      revealElements.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealElements.forEach((el) => el.classList.add("is-visible"));
+    }
+  </script>
+</body>
+</html>
