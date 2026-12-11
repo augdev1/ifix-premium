@@ -174,24 +174,23 @@
        ========================================================================= */
     .modern-card {
       box-shadow:
-        0 24px 50px -15px rgba(0, 0, 0, 0.75),
-        0 0 0 1px color-mix(in srgb, var(--cor-primaria) 18%, transparent),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        0 24px 50px -15px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .modern-card-sm {
       box-shadow:
         0 12px 26px -8px rgba(0, 0, 0, 0.60),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
 
     /* Bordas sutis baseadas no dourado da marca */
     .borda-marinho-sutil {
-      border-color: color-mix(in srgb, var(--cor-primaria) 26%, transparent);
+      border-color: color-mix(in srgb, var(--cor-primaria) 24%, #26262C);
     }
 
     .borda-primaria-sutil {
-      border-color: color-mix(in srgb, var(--cor-primaria) 40%, transparent);
+      border-color: color-mix(in srgb, var(--cor-primaria) 38%, #26262C);
     }
 
     /* Cards do catálogo de serviços (renderizados via JS, sem backdrop-blur para 60fps) */
@@ -245,15 +244,26 @@
 
     /* Campos de formulário (Select e Input) */
     .campo-formulario {
-      border-color: color-mix(in srgb, var(--cor-primaria) 28%, transparent);
+      border-color: #2E2B24;
       background-color: #1B1B21;
       color: var(--cor-texto-principal);
+      color-scheme: dark;
+    }
+
+    select.campo-formulario {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 2.75rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23E5B84B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.95rem center;
+      background-size: 18px 18px;
     }
 
     .campo-formulario:focus {
       outline: none;
       border-color: var(--cor-primaria);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-primaria) 28%, transparent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--cor-primaria) 28%, transparent);
     }
 
     /* =========================================================================
@@ -370,19 +380,13 @@
   <canvas id="three-bg" aria-hidden="true"></canvas>
 
   <!-- =========================================================================
-       FAIXA SUPERIOR (HEADER): STATUS DA BANCADA, MAPA E TELEFONE DIRETO
+       FAIXA SUPERIOR (HEADER): MARCA, MAPA E TELEFONE DIRETO
        ========================================================================= -->
   <header class="site-header sticky top-0 z-40 text-ifixIvory">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-3">
-      <div class="status-pill inline-flex items-center justify-center sm:justify-start gap-2 px-3 sm:px-3.5 py-1.5 rounded-full">
-        <span class="relative flex h-2.5 w-2.5 shrink-0">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
-        </span>
-        <span class="font-mono text-[11px] sm:text-[13px] font-semibold tracking-wider uppercase text-ifixIvory">
-          BANCADA ABERTA • ORÇAMENTO NA HORA
-        </span>
-      </div>
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-3">
+      <a href="#" class="font-display font-bold text-base sm:text-lg tracking-tight text-ifixIvory flex items-center justify-center sm:justify-start">
+        IFIX <span class="text-ifixBlue ml-1.5">PREMIUM</span>
+      </a>
 
       <div class="flex items-center gap-2 w-full sm:w-auto shrink-0">
         <a id="header-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="header-btn-glow flex-1 sm:flex-none justify-center font-mono text-xs sm:text-sm font-bold bg-ifixBlue hover:bg-ifixBlueDark text-[#09090B] px-3 sm:px-3.5 py-2 rounded-full border border-[#FFF0B8]/40 transition flex items-center gap-1.5">
