@@ -406,8 +406,9 @@
   <!-- =========================================================================
        HERO PRINCIPAL BLACK EDITION + CENA 3D THREE.JS (SCROLLTELLING)
        ========================================================================= -->
-  <section class="hero-bg relative z-10 border-b border-ifixLine text-ifixIvory">
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-10 sm:pt-8 sm:pb-12 md:py-16 grid md:grid-cols-12 gap-6 md:gap-8 items-center">
+  <section class="hero-bg relative z-10 text-ifixIvory md:min-h-[calc(100svh-64px)] flex flex-col justify-between">
+    <div class="flex-1 flex items-center">
+      <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-10 sm:pt-8 sm:pb-12 md:py-10 grid md:grid-cols-12 gap-6 md:gap-8 items-center">
       
       <!-- COLUNA ESQUERDA: IDENTIDADE DA LOGO + PROPOSTA + MARCAS -->
       <div class="md:col-span-6 lg:col-span-5 space-y-4 sm:space-y-5">
@@ -544,49 +545,78 @@
         </p>
       </div>
     </div>
-  </section>
+    </div>
 
-  <!-- =========================================================================
-       CARROSSEL CONTÍNUO NA DIVISA: ACESSÓRIOS • CAPA PARA CELULAR • SERVIÇOS
-       ========================================================================= -->
-  <div class="marquee-strip relative z-10 py-2 text-ifixIvory" aria-label="Destaques da loja: Acessórios, Capa para Celular e Serviços">
-    <div class="marquee-track flex items-center">
-      <!-- Bloco 1 -->
-      <div class="flex items-center gap-6 px-3 font-display text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap text-white/90">
-        <span>Acessórios</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
-        <span>Capa para Celular</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
-        <span>Serviços</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
-        <span>Películas</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
-        <span>Carregadores</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
-        <span>Troca de Tela</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
-        <span>Baterias</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
-      </div>
-      <!-- Bloco 2 (duplicado para loop contínuo sem corte) -->
-      <div class="flex items-center gap-6 px-3 font-display text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap text-white/90" aria-hidden="true">
-        <span>Acessórios</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
-        <span>Capa para Celular</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
-        <span>Serviços</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
-        <span>Películas</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
-        <span>Carregadores</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
-        <span>Troca de Tela</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
-        <span>Baterias</span>
-        <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+    <!-- =========================================================================
+         CARROSSEL CONTÍNUO NA DIVISA: ACESSÓRIOS • CAPA PARA CELULAR • SERVIÇOS
+         ========================================================================= -->
+    <div class="marquee-strip relative z-10 py-2.5 text-ifixIvory" aria-label="Destaques da loja: Acessórios, Capa para Celular e Serviços">
+      <div class="marquee-track flex items-center">
+        <!-- Bloco 1 (2x para cobrir telas largas sem espaço vazio) -->
+        <div class="flex items-center gap-6 px-3 font-display text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap text-white/90">
+          <span>Acessórios</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+          <span>Capa para Celular</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+          <span>Serviços</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+          <span>Películas</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+          <span>Carregadores</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+          <span>Troca de Tela</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+          <span>Baterias</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+          <span>Acessórios</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+          <span>Capa para Celular</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+          <span>Serviços</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+          <span>Películas</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+          <span>Carregadores</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+          <span>Troca de Tela</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+          <span>Baterias</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block" aria-hidden="true"></span>
+        </div>
+        <!-- Bloco 2 (duplicado para loop contínuo sem corte) -->
+        <div class="flex items-center gap-6 px-3 font-display text-xs font-semibold uppercase tracking-[0.18em] whitespace-nowrap text-white/90" aria-hidden="true">
+          <span>Acessórios</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+          <span>Capa para Celular</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+          <span>Serviços</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+          <span>Películas</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+          <span>Carregadores</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+          <span>Troca de Tela</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+          <span>Baterias</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+          <span>Acessórios</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+          <span>Capa para Celular</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+          <span>Serviços</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+          <span>Películas</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+          <span>Carregadores</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+          <span>Troca de Tela</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+          <span>Baterias</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-ifixBlue inline-block"></span>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- =========================================================================
        FAIXA DE GARANTIAS RÁPIDAS
